@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.casomarbal.controller.MainController"
+      spacing="10" prefWidth="1120" prefHeight="620" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Marbal — Gestión de Trabajadores y Remuneraciones"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Ver Resumen de Áreas" onAction="#onAbrirVistaAreas"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Panel Izquierdo: Formulario -->
+        <ScrollPane fitToWidth="true" prefWidth="370" minWidth="370">
+            <VBox spacing="8">
+                <padding>
+                    <Insets top="8" right="10" bottom="8" left="8"/>
+                </padding>
+                <Label text="Ficha del Trabajador" style="-fx-font-weight: bold;"/>
+
+                <GridPane hgap="8" vgap="7">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="RUT:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRut" promptText="Ej: 18456789-2"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Nombre completo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Especialidad:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbEspecialidad" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Rol empresa:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbRol" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Título:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTitulo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Año egreso:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAnioEgreso" promptText="1980 - actual"
+                               GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="Sueldo base:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtSueldoBase" promptText="500000 - 3000000"
+                               GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                    <Label text="Estado laboral:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbEstado" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                    <Label text="Área desempeño:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbArea" promptText="Seleccione área" maxWidth="Infinity"
+                              GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <CheckBox fx:id="chkPractica" text="Cursando práctica profesional"/>
+
+                <Separator/>
+                <Label text="Datos de Técnico" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="8" vgap="7">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Institución:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtInstitucion" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Nivel técnico:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbNivelTecnico" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+                <Label text="Datos de Profesional" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="8" vgap="7">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Grado:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbGradoProfesional" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Años exp. (0-40):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAniosExperiencia" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+                <HBox spacing="8">
+                    <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                            prefWidth="140" onAction="#onRegistrar"/>
+                    <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+
+        <!-- Panel Derecho: Filtro, Tabla y CRUD -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Filtrar en tiempo real:"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar por RUT, nombre, tipo, área o estado..."
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
+                    <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="150"/>
+                    <TableColumn fx:id="colArea" text="Área Desempeño" prefWidth="145"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="125"/>
+                    <TableColumn fx:id="colSueldoLiquido" text="Sueldo Líquido" prefWidth="110"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button text="Editar seleccionado" onAction="#onEditar"/>
+                <Button text="Eliminar seleccionado" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
