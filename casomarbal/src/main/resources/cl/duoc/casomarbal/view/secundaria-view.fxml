@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.casomarbal.controller.AreaController"
+      spacing="12" prefWidth="650" prefHeight="360" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Dotación y Presupuesto por Área de Desempeño (Máx. 8 por área)"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="tablaAreas" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
+            <TableColumn fx:id="colNombreArea" text="Área de Desempeño" prefWidth="180"/>
+            <TableColumn fx:id="colJefe" text="Jefe a Cargo" prefWidth="140"/>
+            <TableColumn fx:id="colPresupuesto" text="Presupuesto" prefWidth="115"/>
+            <TableColumn fx:id="colDotacion" text="Dotación" prefWidth="95"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#onCerrar" prefWidth="100"/>
+    </HBox>
+</VBox>
