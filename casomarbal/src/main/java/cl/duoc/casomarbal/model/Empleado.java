@@ -2,6 +2,7 @@ package cl.duoc.casomarbal.model;
 
 import java.time.Year;
 import java.util.List;
+
 public abstract class Empleado implements Bonificable {
 
     public static final List<String> ESPECIALIDADES_VALIDAS = List.of(
@@ -32,7 +33,6 @@ public abstract class Empleado implements Bonificable {
         this(0, rut, nombreCompleto, especialidad, rol, titulo, anioEgreso, enPractica, sueldoBase, estado, areaDesempeno);
     }
 
-
     protected Empleado(int id, String rut, String nombreCompleto, String especialidad, String rol,
                        String titulo, int anioEgreso, boolean enPractica, int sueldoBase,
                        String estado, AreaDesempeno areaDesempeno) {
@@ -51,7 +51,6 @@ public abstract class Empleado implements Bonificable {
 
     public abstract String getTipo();
     public abstract int calcularSueldoLiquido();
-
 
     public int calcularSueldoLiquido(int asignacionEspecial) {
         if (asignacionEspecial < 0) {
@@ -181,4 +180,3 @@ public abstract class Empleado implements Bonificable {
         return rut + " - " + nombreCompleto + " (" + getTipo() + ")";
     }
 }
-

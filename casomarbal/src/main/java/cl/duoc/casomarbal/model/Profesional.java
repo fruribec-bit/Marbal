@@ -10,7 +10,6 @@ public class Profesional extends Empleado {
     private String gradoProfesional;
     private int aniosExperiencia;
 
-    // Constructor sin ID
     public Profesional(String rut, String nombreCompleto, String especialidad, String rol,
                        String titulo, int anioEgreso, boolean enPractica, int sueldoBase,
                        String estado, AreaDesempeno areaDesempeno,
@@ -20,7 +19,6 @@ public class Profesional extends Empleado {
         setAniosExperiencia(aniosExperiencia);
     }
 
-    // Constructor con ID
     public Profesional(int id, String rut, String nombreCompleto, String especialidad, String rol,
                        String titulo, int anioEgreso, boolean enPractica, int sueldoBase,
                        String estado, AreaDesempeno areaDesempeno,
