@@ -25,7 +25,6 @@ CREATE TABLE empleado (
                           CONSTRAINT fk_empleado_area FOREIGN KEY (codigo_area) REFERENCES area_desempeno(codigo_area)
 );
 
-
 CREATE TABLE tecnico (
                          id INT PRIMARY KEY,
                          institucion_estudio VARCHAR(100) NOT NULL,
@@ -33,14 +32,12 @@ CREATE TABLE tecnico (
                          CONSTRAINT fk_tecnico_empleado FOREIGN KEY (id) REFERENCES empleado(id) ON DELETE CASCADE
 );
 
-
 CREATE TABLE profesional (
                              id INT PRIMARY KEY,
                              grado_profesional VARCHAR(30) NOT NULL,
                              anios_experiencia INT NOT NULL,
                              CONSTRAINT fk_profesional_empleado FOREIGN KEY (id) REFERENCES empleado(id) ON DELETE CASCADE
 );
-
 
 INSERT INTO area_desempeno (codigo_area, nombre_area, jefe_a_cargo, presupuesto_mensual) VALUES
                                                                                              ('PV-01', 'Proyectos viales', 'Carlos Mendoza', 15000000),

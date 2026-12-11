@@ -17,10 +17,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Controlador principal MVC.
- * Interactúa exclusivamente con EmpleadoRepository (IE 2.7.1) y nunca contiene sentencias SQL.
- */
 public class MainController {
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
